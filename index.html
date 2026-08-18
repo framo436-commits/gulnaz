@@ -846,9 +846,11 @@
     border-bottom-color: var(--gold);
   }
 
-  .choices { display: flex; gap: 0.7rem; }
+  /* Stacked rather than side by side: three Kazakh labels of this length would
+     wrap badly in a row. */
+  .choices { display: flex; flex-direction: column; gap: 0.6rem; }
 
-  .choice { flex: 1; cursor: pointer; }
+  .choice { cursor: pointer; }
 
   .choice input {
     position: absolute;
@@ -1337,7 +1339,7 @@
 
       <div class="when rv d1">
         <p class="caps dateline">23 Қыркүйек 2026 жыл</p>
-        <p class="caps timeline">Сағат 18:00</p>
+        <p class="caps timeline">Сағат 17:00</p>
       </div>
 
       <div class="cal rv d2">
@@ -1417,12 +1419,16 @@
 
         <div class="choices" role="radiogroup" aria-label="Қатысуыңыз">
           <label class="choice">
-            <input type="radio" name="attend" value="Келемін" required>
-            <span>Келемін</span>
+            <input type="radio" name="attend" value="Қатысамын" required>
+            <span>Қатысамын</span>
           </label>
           <label class="choice">
-            <input type="radio" name="attend" value="Келе алмаймын">
-            <span>Келе алмаймын</span>
+            <input type="radio" name="attend" value="Жұбайыммен келемін">
+            <span>Жұбайыммен келемін</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="attend" value="Өкінішке орай, келе алмаймын">
+            <span>Өкінішке орай, келе алмаймын</span>
           </label>
         </div>
 
